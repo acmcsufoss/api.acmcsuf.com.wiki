@@ -10,6 +10,7 @@ Ever wonder how your computer can load information from across the world? It sta
 
 <img width="1280" height="518" alt="image" src="https://github.com/user-attachments/assets/2b1bbdbc-1764-49a0-bb38-adc735716fc4" />
 
+# Request
 
 When we enter in a url to the browser, how does the server understand whether to display the resource vs update it? or delete it?
 
@@ -57,3 +58,68 @@ The body is where the client sends information to the server, for example we can
   newusername: "hollidays#1fan"
 }
 ```
+Note: Only `POST` and `PUT` can send a request body.
+
+
+# Response
+
+The response is what the server sends back to us. It is composed of several parts.
+
+# Response server code
+
+How do we know what happened to our data we asked the server for? The request kindly tells us c: .
+
+---
+
+### `1XX` - Processing
+The request is still in the middle of processing at this point in time.
+
+---
+
+### `2XX` - Success
+This means the request was okay and was processed with no errors, usually the one that puts a smile on your face.
+
+---
+
+### `3XX` - Redirection
+This means the server had to put some extra effort into completing the request, such as redirecting the request to a new url.
+
+---
+
+### `4XX` - Client Error
+This means the client sent a bad request that could not be fulfilled. (Typically when the client inputs a wrong url or is unauthorized)
+
+---
+
+### `5XX` - Server Error
+This mean something went wrong on the server side, for example the backend was not able to grab a user from the database for some reason.
+
+---
+
+## Response Headers
+Similarly like request headers, the server can also apply headers to its response to tell the client more information, such as if the request was compressed, what kind of content we are receiving (json, html, xml, etc..), passing cookies to the client, and much more.
+
+## Response Body
+Same as request's body, except the server is now sending us data, for example when going to acmcsuf.com, we the client receive a response with a body that contains html like so:
+```html
+<!doctype html>
+<html lang="en" data-theme="">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="./favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link rel="manifest" crossorigin="use-credentials" href="/manifest.json" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#000000" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <meta name="msapplication-TileColor" content="#000000" />
+    <meta name="msapplication-config" content="/browserconfig.xml" />
+    <meta name="theme-color" content="#000" />
+
+    <link rel="stylesheet" href="/global.css" />
+     etc...
+```
+That's how we can see other pages on the internet!
