@@ -26,22 +26,22 @@ The HTTP **method** tells the server what action to perform on that resource.
 
 ---
 
-`GET` - Read data 
+`GET` - Read data. 
 Retrieves information from the server without modifying anything. With this we can look at our account.
 
 ---
 
-`POST` - Upload data
+`POST` - Upload data.
 Client uploads information to the server. With this we can upload our log in info to get into our account.
 
 ---
 
-`PUT` - Update data
+`PUT` - Update data.
 Updates existing data on the server. This can be used if you want to update your password.
 
 ---
 
-`DELETE` - Delete data
+`DELETE` - Delete data.
 Deletes data from the server. We use this when we want to delete our account.
 
 ---
@@ -71,27 +71,27 @@ How do we know what happened to our data we asked the server for? The request ki
 
 ---
 
-### `1XX` - Processing
+`1XX` - Processing.
 The request is still in the middle of processing at this point in time.
 
 ---
 
-### `2XX` - Success
+`2XX` - Success.
 This means the request was okay and was processed with no errors, usually the one that puts a smile on your face.
 
 ---
 
-### `3XX` - Redirection
+`3XX` - Redirection.
 This means the client had to take an extra step when completing the request, such as redirecting the request to a new url.
 
 ---
 
-### `4XX` - Client Error
+`4XX` - Client Error.
 This means the client sent a bad request that could not be fulfilled. (Typically when the client inputs a wrong url or is unauthorized)
 
 ---
 
-### `5XX` - Server Error
+`5XX` - Server Error.
 This mean something went wrong on the server side, for example the backend was not able to grab a user from the database for some reason.
 
 ---
