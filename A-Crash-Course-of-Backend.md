@@ -52,7 +52,7 @@ Query is also a very essential part of backend, it allows us to tell the backend
 ---
 `Fragment` - #results  
 
-The fragment is used only by the client (usually the browser) to navigate within a page.
+The fragment is used only by the client (usually the browser) to navigate within a page. Try adding `#request` to the end of the current URL you are on right now!!
 
 # Request
 
