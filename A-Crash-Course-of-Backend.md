@@ -54,20 +54,20 @@ Headers allow us to pass additional information to the server. For example, we c
 The body is where the client sends information to the server, for example we can send a json to update our username:
 ```json
 {
-  username: "gaballa",
-  newusername: "hollidays#1fan"
+  "username": "gaballa",
+  "newusername": "hollidays#1fan"
 }
 ```
-Note: Only `POST` and `PUT` can send a request body.
+Note: In practice, it is most common to send a body with `POST` and `PUT`.
 
 
 # Response
 
 The response is what the server sends back to us. It is composed of several parts.
 
-# Response server code
+## Response Status Code
 
-How do we know what happened to our data we asked the server for? The request kindly tells us c: .
+How do we know what happened to our data we asked the server for? The request kindly tells us with its status code.
 
 ---
 
@@ -82,7 +82,7 @@ This means the request was okay and was processed with no errors, usually the on
 ---
 
 ### `3XX` - Redirection
-This means the server had to put some extra effort into completing the request, such as redirecting the request to a new url.
+This means the client had to take an extra step when completing the request, such as redirecting the request to a new url.
 
 ---
 
@@ -123,3 +123,68 @@ Same as request's body, except the server is now sending us data, for example wh
      etc...
 ```
 That's how we can see other pages on the internet!
+
+---
+
+# Intro to Backend
+
+Our objective with a backend is to take the user's `request`, and return the proper information information back to them in the form of a `response`, that's about the gist of it...
+
+What you thought that was it? nonono, we also have to deal with security, ensuring data integrity, micro services, and more. But trust me, it's fun! (and if you are not convinced, you can cope with the fact that there is a huge bag that comes with backend engineering, furthermore full stack engineering :D )
+
+There are three universal parts to a backend:
+* The API (How the client can access the backend, and what to do once accessed)
+* Models (This is where we define the data that we store and retrieve)
+* The Database (Where our data is stored)
+
+
+## The API
+The API can be broken down into three parts. 
+* Routes
+* Handlers
+* Middlewares
+
+
+---
+
+### Routes
+A route is a path we define in the url.
+
+Lets start with an example url `https://acmcsuf.com`
+
+Now let's add a path where we can manage board members. Here is an example in go (ignore mux for now):
+```go
+
+func boardRouter() *http.ServerMux {
+  mux := http.NewServeMux()
+
+  mux.HandleFunc("GET /board/", handler.GetBoardHandler)
+  mux.HandleFunc("POST /board/", handler.PostBoardHandler)
+
+  mux.HandleFunc("GET /board/{id}", handler.GetOneBoardHandler)
+}
+```
+
+Here we have defined `https://acmcsuf.com/board` and `https://acmcsuf.com/board/{id}`. Our client can then send a request to GET and POST board members. With the GET that comes with an id, you can request to grab a specific board member. You may notice that the HandleFunc function has a second parameter, handler.xBoardHandler. This is the function that handle's the path's logic, more in Handlers section. 
+
+---
+
+### Handlers
+A Handler is a function that handles path logic. Let's take handler.GetBoardHandler from our previous example in Routes.
+
+First, handlers are usually in their own directory, that is why we call GetBoardHandler from handler module. In this function, we will call the database to provide us with our board members. We then create an array of students to give to our client. We can also send additional info in this response, such as the status being a success, the amount of students we got, and more. As well as setting things in our header like our `content-type` being json (make sure your content is actually json if you send it like that!!!).
+
+---
+
+### Middlewares
+
+Middlewares are where we deal with most of our security in regards to our request and response. Here we are usually *reading* requests and *writing* to response. Middlewares are usually applied to routes themselves, and yes, you can apply a specific middleware to a specific route, this is a very common practice when authenticating the client to make sure a regular user doesn't access a route they are not allowed in. It wouldn't be very good if anyone could access a delete route for our board members.
+
+
+
+Here are a list of common middleware functionality:
+* Applying CORS
+* Sanitizing response
+* Compressing
+* Authentication
+* Rate limiting
