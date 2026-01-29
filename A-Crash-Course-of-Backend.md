@@ -14,7 +14,7 @@ Ever wonder how your computer can load information from across the world? It sta
 
 When we enter in a url to the browser, how does the server understand whether to display the resource vs update it? or delete it?
 
-That is where request methods come in. 
+That is where `request` methods come in. 
 
 ## Request Methods
 
@@ -63,31 +63,31 @@ Note: In practice, it is most common to send a body with `POST` and `PUT`.
 
 # Response
 
-The response is what the server sends back to us. It is composed of several parts.
+The `response` is what the server sends back to us. It is composed of several parts.
 
 ## Response Status Code
 
-How do we know what happened to our data we asked the server for? The request kindly tells us with its status code.
+How do we know what happened to our data we asked the server for? The `request` kindly tells us with its status code.
 
 ---
 
 `1XX` - Processing.
-The request is still in the middle of processing at this point in time.
+The `request` is still in the middle of processing at this point in time.
 
 ---
 
 `2XX` - Success.
-This means the request was okay and was processed with no errors, usually the one that puts a smile on your face.
+This means the `request` was okay and was processed with no errors, usually the one that puts a smile on your face.
 
 ---
 
 `3XX` - Redirection.
-This means the client had to take an extra step when completing the request, such as redirecting the request to a new url.
+This means the client had to take an extra step when completing the `request`, such as redirecting the `request` to a new url.
 
 ---
 
 `4XX` - Client Error.
-This means the client sent a bad request that could not be fulfilled. (Typically when the client inputs a wrong url or is unauthorized)
+This means the client sent a bad `request` that could not be fulfilled. (Typically when the client inputs a wrong url or is unauthorized)
 
 ---
 
@@ -97,10 +97,10 @@ This mean something went wrong on the server side, for example the backend was n
 ---
 
 ## Response Headers
-Similarly like request headers, the server can also apply headers to its response to tell the client more information, such as if the request was compressed, what kind of content we are receiving (json, html, xml, etc..), passing cookies to the client, and much more.
+Similarly like `request` headers, the server can also apply headers to its `response` to tell the client more information, such as if the `request` was compressed, what kind of content we are receiving (json, html, xml, etc..), passing cookies to the client, and much more.
 
 ## Response Body
-Same as request's body, except the server is now sending us data, for example when going to acmcsuf.com, we the client receive a response with a body that contains html like so:
+Same as `request`'s body, except the server is now sending us data, for example when going to acmcsuf.com, we the client receive a `response` with a body that contains html like so:
 ```html
 <!doctype html>
 <html lang="en" data-theme="">
@@ -165,26 +165,79 @@ func boardRouter() *http.ServerMux {
 }
 ```
 
-Here we have defined `https://acmcsuf.com/board` and `https://acmcsuf.com/board/{id}`. Our client can then send a request to GET and POST board members. With the GET that comes with an id, you can request to grab a specific board member. You may notice that the HandleFunc function has a second parameter, handler.xBoardHandler. This is the function that handle's the path's logic, more in Handlers section. 
+Here we have defined `https://acmcsuf.com/board` and `https://acmcsuf.com/board/{id}`. Our client can then send a `request` to GET and POST board members. With the GET that comes with an id, you can `request` to grab a specific board member. You may notice that the HandleFunc function has a second parameter, handler.xBoardHandler. This is the function that handle's the path's logic, more in Handlers section. 
 
 ---
 
 ### Handlers
 A Handler is a function that handles path logic. Let's take handler.GetBoardHandler from our previous example in Routes.
 
-First, handlers are usually in their own directory, that is why we call GetBoardHandler from handler module. In this function, we will call the database to provide us with our board members. We then create an array of students to give to our client. We can also send additional info in this response, such as the status being a success, the amount of students we got, and more. As well as setting things in our header like our `content-type` being json (make sure your content is actually json if you send it like that!!!).
+First, handlers are usually in their own directory, that is why we call GetBoardHandler from handler module. In this function, we will call the database to provide us with our board members. We then create an array of students to give to our client. We can also send additional info in this `response`, such as the status being a success, the amount of students we got, and more. As well as setting things in our header like our `content-type` being json (make sure your content is actually json if you send it like that!!!).
 
 ---
 
 ### Middlewares
 
-Middlewares are where we deal with most of our security in regards to our request and response. Here we are usually *reading* requests and *writing* to response. Middlewares are usually applied to routes themselves, and yes, you can apply a specific middleware to a specific route, this is a very common practice when authenticating the client to make sure a regular user doesn't access a route they are not allowed in. It wouldn't be very good if anyone could access a delete route for our board members.
+Middlewares are where we deal with most of our security in regards to our `request` and `response`. Here we are usually *reading* `requests` and *writing* to response. Middlewares are usually applied to routes themselves, and yes, you can apply a specific middleware to a specific route, this is a very common practice when authenticating the client to make sure a regular user doesn't access a route they are not allowed in. It wouldn't be very good if anyone could access a delete route for our board members.
 
 
 
 Here are a list of common middleware functionality:
 * Applying CORS
-* Sanitizing response
+* Sanitizing `response`
 * Compressing
 * Authentication
 * Rate limiting
+
+
+## Models
+
+Models represent the structure of the data your backend works with.
+
+A model is essentially a blueprint that defines:
+- What data exists
+- What type each field is
+- What rules that data must follow
+
+For example, if your backend manages users, you might have a User model that defines:
+- `id`
+- `username`
+- `email`
+- `passwordHash`
+- `createdAt`
+
+Models do **not** handle HTTP `requests` and do **not** communicate directly with the client.  
+Instead, they are used internally by the backend to ensure data stays consistent and predictable.
+
+---
+
+## The Database
+
+The database is where the backend stores data permanently.
+
+Whenever the backend needs to:
+- Save a new user
+- Retrieve account information
+- Update a password
+- Delete a record
+
+It interacts with the database.
+
+The database's only job is to do the following operations on the data:
+- Create
+- Read
+- Update
+- Delete (CRUD)
+All based on what we ask it to do in the backend, usually in the handler functions.
+
+Common types of databases include:
+- **Relational databases** (PostgreSQL, MySQL, SQLite)
+- **NoSQL databases** (MongoDB, Redis)
+
+Each has tradeoffs, but they all serve the same core purpose: reliable data storage.
+
+---
+
+# Other Things
+
+When working with backends, you might see more directories, such as one dedicated to a custom CLI or a utility directory for commonly used code across the codebase. Every backend is a little different but I hope this little crash course helps to serve you well! Have fun and happy coding!
