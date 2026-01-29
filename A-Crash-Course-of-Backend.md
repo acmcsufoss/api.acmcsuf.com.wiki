@@ -10,6 +10,50 @@ Ever wonder how your computer can load information from across the world? It sta
 
 <img width="1280" height="518" alt="image" src="https://github.com/user-attachments/assets/2b1bbdbc-1764-49a0-bb38-adc735716fc4" />
 
+# URL
+
+First, let’s talk about the URL. As you may know, a URL is the key to finding any resource on the web. Whether you want to Google something or doom scroll short form content, everything starts with a URL.
+
+A URL can be broken down into **up to six components**, some of which are optional.
+
+A URL is constructed as follows:
+
+`[scheme:][//[userinfo@]host][/]path[?query][#fragment]`
+
+Lets take an example url: `https://user:pass@example.com:443/search?q=cats#results`
+
+---
+`Scheme` - https: 
+
+A scheme indicates what protocol a browser should use to fetch the resource, here we use HTTPS, it is the most common. [However there exists a lot more!](https://en.wikipedia.org/wiki/List_of_URI_schemes)
+
+---
+`User info` - user:pass@ 
+
+An optional field where the user credential can be embedded into the URL. This field is usually avoided since it caries a serious security risk (attackers being able to read the URL!!!!).
+
+---
+
+`Host` - example.com:443 
+
+Good old host. This is the domain, and where your URL tells the `request` to go.
+
+---
+
+`Path` - /search
+
+Path is a **VERY** useful part of the URL that specifies where to find a resource/file on the site. This will serve a very important part in working with the backend, more information in the routing section.
+
+---
+`Query` - ?q=cats
+
+Query is also a very essential part of backend, it allows us to tell the backend to retrieve the data in a very specific way. Most commonly for filtering, sorting, pagination, and searching. like in our example URL we search for cats.
+
+---
+`Fragment` - #results  
+
+The fragment is used only by the client (usually the browser) to navigate within a page.
+
 # Request
 
 When we enter in a url to the browser, how does the server understand whether to display the resource vs update it? or delete it?
