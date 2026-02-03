@@ -183,9 +183,10 @@ There are three universal parts to a backend:
 
 
 ## The API
-The API can be broken down into three parts. 
+The API can be broken down into four parts. 
 * Routes
 * Handlers
+* Services
 * Middlewares
 
 
@@ -216,7 +217,56 @@ Here we have defined `https://acmcsuf.com/board` and `https://acmcsuf.com/board/
 ### Handlers
 A Handler is a function that handles path logic. Let's take handler.GetBoardHandler from our previous example in Routes.
 
-First, handlers are usually in their own directory, that is why we call GetBoardHandler from handler module. In this function, we will call the database to provide us with our board members. We then create an array of students to give to our client. We can also send additional info in this `response`, such as the status being a success, the amount of students we got, and more. As well as setting things in our header like our `content-type` being json (make sure your content is actually json if you send it like that!!!).
+First, handlers are usually in their own directory, that is why we call GetBoardHandler from handler module. We usually keep handlers minimal and offload all the logic to the `Services`. So here, when our function gets called but the user going to `GET /board` this is what happens:
+
+```go
+package handler
+
+import(
+  "net/http"
+  "encoding/json"
+  
+  "acmcsuf/internal/models"
+  "acmcsuf/internal/api/services"
+)
+
+func GetBoardHandler(w http.ResponseWritter, r *http.Request,) {
+	var board []models.Board
+	
+        // Passing on our board slice to write too and request to read from.
+	boardList, count, err := services.GetBoardFromDB(board, r)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+
+	// Making and writing a response back to our client.
+	response := struct {
+		Status   string           `json:"status"`
+		Count    int              `json:"count"`
+		Data     []models.Board   `json:"data"`
+	}{
+		Status:   "success",
+		Count:    count,
+		Data:     boardList,
+	}
+
+	// Here we let the client know they will be receiving a json
+	// Afterwards we encode our response to the response writter.
+	w.Header().Set("content-type", "application/json")
+	json.NewEncoder(w).Encode(response)
+}
+
+
+
+```
+
+---
+
+### Services
+A Service is where all of our logic is dealt with.
+
+In this function, we will call the database to provide us with our board members. We then create an array of students to give to our client. That we pass back to the handler to write to the response.
 
 ---
 
